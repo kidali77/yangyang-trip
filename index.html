@@ -1,0 +1,2252 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1월 양양 여행 보드</title>
+<meta name="description" content="2027.01.09–11 양양 2박 3일 가족 여행 노트 (동선 지도·후기·워터파크 계산기·짐 싸기)">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#A1382A">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="양양 여행">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700;800&family=Nanum+Pen+Script&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /*
+    Look concepts considered:
+    1. A dark-slate winter road map pinned to a car dashboard
+    2. A printed East Sea winter travel zine on warm uncoated paper stock (selected)
+    3. A blue-tiled indoor waterpark locker board and receipt
+
+    Selected: #2 — Printed East Sea winter travel zine, refined with Impeccable rules:
+    - 60-30-10 weight, OKLCH brand-hue tinted neutrals (hex fallbacks for older WebViews)
+    - Strict 4pt semantic spacing scale (--space-*)
+    - Zero side-stripe borders (no border-left/right > 1px anywhere)
+    - Zero nested tinted boxes inside entries — open hairline editorial rhythm
+    - WCAG AA >= 4.5:1 contrast on every ink level (light & dark mode)
+    - 44px+ touch targets, :focus-visible states, reduced-motion-safe entrance easing
+  */
+  :root {
+    --paper: #F5F1E8;
+    --paper: oklch(95.6% 0.013 84);
+    --paper-soft: #ECE6D9;
+    --paper-soft: oklch(92.1% 0.018 82);
+    --ink: #17232B;
+    --ink: oklch(24.8% 0.024 235);
+    --ink-2: #3F4B52;
+    --ink-2: oklch(40.2% 0.020 232);
+    --ink-3: #565E63;
+    --ink-3: oklch(47.8% 0.014 230);
+    --rule: #D3CBB9;
+    --rule: oklch(83.8% 0.022 85);
+    --rule-strong: #17232B;
+    --rule-strong: oklch(24.8% 0.024 235);
+    --accent: #A1382A;
+    --accent: oklch(46.5% 0.145 30);
+    --accent-soft: #F0DFD9;
+    --pine: #255543;
+    --pine: oklch(41.5% 0.068 164);
+    --ochre: #7C4F0E;
+    --ochre: oklch(45.5% 0.100 68);
+    --sea: #26537C;
+    --sea: oklch(43.2% 0.088 248);
+
+    --space-2xs: 4px;
+    --space-xs: 8px;
+    --space-sm: 12px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 44px;
+
+    --serif: Hahmlet, Georgia, serif;
+    --sans: Pretendard, system-ui, -apple-system, sans-serif;
+    --pen: "Nanum Pen Script", "Nanum Pen", Pretendard, cursive;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #14181B;
+      --paper: oklch(19.5% 0.012 232);
+      --paper-soft: #1D2327;
+      --paper-soft: oklch(24.0% 0.014 232);
+      --ink: #EDE7DA;
+      --ink: oklch(92.4% 0.016 84);
+      --ink-2: #C4BEB1;
+      --ink-2: oklch(79.6% 0.016 84);
+      --ink-3: #A59F93;
+      --ink-3: oklch(69.8% 0.015 84);
+      --rule: #2E3439;
+      --rule: oklch(31.8% 0.012 235);
+      --rule-strong: #EDE7DA;
+      --rule-strong: oklch(92.4% 0.016 84);
+      --accent: #E27563;
+      --accent: oklch(68.2% 0.145 30);
+      --accent-soft: rgb(226 117 99 / .14);
+      --pine: #7FC2A6;
+      --pine: oklch(76.0% 0.080 162);
+      --ochre: #E6B768;
+      --ochre: oklch(79.0% 0.115 78);
+      --sea: #86B3DE;
+      --sea: oklch(74.8% 0.082 246);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  @keyframes panelIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  body {
+    padding: 0 var(--space-md) calc(var(--space-2xl) + env(safe-area-inset-bottom));
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    min-width: 0;
+  }
+
+  /* Masthead — editorial magazine cover */
+  .masthead {
+    padding: 20px 0 16px;
+    border-bottom: 1.5px solid var(--rule-strong);
+  }
+  .mast-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-2);
+    letter-spacing: 0.02em;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .mast-dday {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .mast-title-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 0 12px;
+  }
+  .mast-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(28px, 6.2vw, 44px);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+  }
+  .mast-sub-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px 16px;
+  }
+  .mast-sub {
+    font-size: 14px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+  .mast-hand {
+    font-family: var(--pen);
+    font-size: 21px;
+    color: var(--accent);
+    line-height: 1.1;
+  }
+  .mast-cover {
+    margin: 4px 0 0;
+  }
+  .mast-cover img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 360px;
+    object-fit: cover;
+    display: block;
+    border-radius: 0;
+    border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+    background: var(--paper-soft);
+  }
+  .mast-cover figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--ink-3);
+    padding-top: 7px;
+  }
+  .mast-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 16px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .mast-stats {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .mast-stats strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Navigation — clean underline tabs */
+  .tabs {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--paper);
+    display: flex;
+    gap: 20px;
+    border-bottom: 1px solid var(--rule);
+    overflow-x: auto;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    min-height: 48px;
+    padding: 0 2px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    background: transparent;
+    color: var(--ink-3);
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 140ms ease, border-color 140ms ease;
+  }
+  .tab[aria-selected="true"] {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+  }
+  .tab:active { opacity: 0.65; }
+
+  /* Panels & sections */
+  .panel {
+    display: none;
+    padding-top: var(--space-lg);
+  }
+  .panel.active {
+    display: block;
+    animation: panelIn 260ms var(--ease-out);
+  }
+
+  .sec {
+    padding: 0 0 var(--space-xl);
+    margin-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--rule);
+  }
+  .sec:last-child {
+    border-bottom: 0;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+  .sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px 14px;
+    margin-bottom: 14px;
+  }
+  .sec-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .sec-note {
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+  .sec-hand {
+    font-family: var(--pen);
+    font-size: 19px;
+    color: var(--accent);
+  }
+
+  /* Buttons & links */
+  .act-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 3px;
+    background: var(--ink);
+    color: var(--paper);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity 140ms ease, transform 120ms ease;
+  }
+  .act-link:active { transform: scale(.98); opacity: .88; }
+  .act-link.outline {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--rule-strong);
+  }
+  .act-link.accent {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .act-full { width: 100%; }
+
+  /* Weather — plain ruled ledger */
+  .wx-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+  }
+  .wx-table th, .wx-table td {
+    padding: 11px 6px;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    font-size: 14px;
+  }
+  .wx-table th {
+    font-weight: 500;
+    color: var(--ink-2);
+    width: 34%;
+  }
+  .wx-table .wx-t {
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .wx-table .wx-c {
+    color: var(--ink-2);
+    text-align: right;
+  }
+  .para {
+    font-size: 14px;
+    line-height: 1.62;
+    color: var(--ink-2);
+    margin: 0 0 14px;
+  }
+  .para strong { color: var(--ink); font-weight: 600; }
+
+  /* Editorial grid items (Routes & Places) */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px 22px;
+    min-width: 0;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px 20px;
+    min-width: 0;
+  }
+  @media (min-width: 680px) {
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 780px) {
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  .entry {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .entry-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    border-radius: 0;
+    border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+    background: var(--paper-soft);
+  }
+  .entry-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    padding-top: 2px;
+  }
+  .entry-name {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+  .entry-meta {
+    font-size: 13px;
+    color: var(--ink-3);
+    line-height: 1.45;
+  }
+  .entry-note {
+    font-size: 14px;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+  .entry-extra {
+    margin-top: var(--space-xs);
+    padding: var(--space-sm) 0 var(--space-2xs);
+    border-top: 1px dashed var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+  .entry-extra > div {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: var(--space-xs);
+    align-items: baseline;
+  }
+  .entry-extra strong {
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.01em;
+    margin-right: 0;
+  }
+  .entry-cost strong {
+    color: var(--accent);
+  }
+  .entry-pro strong {
+    color: var(--pine);
+  }
+  .entry-con strong {
+    color: var(--ochre);
+  }
+  .entry-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-top: auto;
+    padding-top: var(--space-2xs);
+  }
+  .map-jump {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .map-jump:active { opacity: 0.6; }
+  .map-ext {
+    color: var(--ink-3);
+    font-size: 13px;
+    text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .map-ext:hover { color: var(--ink); }
+
+  /* Multi-pin SVG cluster map */
+  .cluster-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 10px;
+  }
+  .svg-map-wrap {
+    border: 1px solid var(--rule-strong);
+    border-radius: 2px;
+    overflow: hidden;
+    background: #DFE7EA;
+    position: relative;
+  }
+  @media (prefers-color-scheme: dark) {
+    .svg-map-wrap { background: #1B262E; }
+  }
+  .svg-map {
+    width: 100%;
+    height: auto;
+    display: block;
+    touch-action: manipulation;
+  }
+  .svg-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding: 10px 2px 0;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .leg-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .course-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-md) var(--space-lg);
+    margin-top: var(--space-md);
+  }
+  @media (min-width: 680px) {
+    .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .course-card {
+    padding: var(--space-sm) 0 var(--space-2xs);
+    background: transparent;
+    border-top: 1.5px solid var(--course-color, var(--ink));
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+  .course-card strong {
+    color: var(--ink);
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 4px;
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .course-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--course-color, var(--accent));
+    flex: none;
+  }
+  .map-dist-badge {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-left: 6px;
+  }
+
+  /* Map panel */
+  .map-frame-wrap {
+    border: 1px solid var(--rule-strong);
+    border-radius: 2px;
+    overflow: hidden;
+    background: var(--paper-soft);
+  }
+  .map-frame {
+    width: 100%;
+    height: 300px;
+    border: 0;
+    display: block;
+    background: var(--paper-soft);
+  }
+  @media (min-width: 680px) {
+    .map-frame { height: 380px; }
+  }
+  .map-info {
+    padding: 14px 2px 16px;
+    border-bottom: 1.5px solid var(--rule-strong);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10px 18px;
+  }
+  .map-info-name {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .map-info-addr {
+    font-size: 13.5px;
+    color: var(--ink-2);
+    margin-top: 3px;
+  }
+  .map-info-note {
+    font-size: 12.5px;
+    color: var(--ink-3);
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+  .map-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  @media (min-width: 680px) {
+    .map-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 22px;
+    }
+  }
+  .map-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 54px;
+    padding: 10px 4px;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    background: transparent;
+    color: var(--ink);
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+  }
+  .map-item:active { background: var(--paper-soft); }
+  .map-item[aria-pressed="true"] {
+    border-bottom: 2px solid var(--accent);
+  }
+  .map-item[aria-pressed="true"] .map-item-name {
+    color: var(--accent);
+  }
+  .map-item-name {
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+  .map-item-sub {
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-top: 2px;
+  }
+  .map-item-cat {
+    font-size: 12px;
+    color: var(--ink-3);
+    white-space: nowrap;
+    flex: none;
+  }
+  .status-txt {
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .st-ok { color: var(--pine); }
+  .st-warn { color: var(--ochre); }
+  .st-no { color: var(--accent); }
+
+  /* Favorite toggle — plain bookmark text/heart button */
+  .fav-btn {
+    min-width: 44px;
+    min-height: 44px;
+    margin: -8px -10px -8px 0;
+    padding: 0 8px;
+    border: 0;
+    background: transparent;
+    color: var(--ink-3);
+    font-family: var(--sans);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    transition: transform 120ms ease, color 120ms ease;
+  }
+  .fav-btn[aria-pressed="true"] { color: var(--accent); }
+  .fav-btn:active { transform: scale(.88); }
+
+  /* Filter tabs for Places */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .flt {
+    min-height: 44px;
+    padding: 0 2px;
+    border: 0;
+    border-bottom: 1.5px solid transparent;
+    background: transparent;
+    color: var(--ink-3);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 140ms var(--ease-out), border-color 140ms var(--ease-out);
+  }
+  .flt[aria-pressed="true"] {
+    color: var(--accent);
+    font-weight: 700;
+    border-bottom-color: var(--accent);
+  }
+
+  /* Waterpark calculator — clean ledger controls */
+  .calc-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+    margin-bottom: 22px;
+  }
+  @media (min-width: 680px) {
+    .calc-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ctrl:nth-child(odd) {
+      border-right: 1px solid var(--rule);
+    }
+  }
+  .ctrl {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .ctrl:last-child { border-bottom: 0; }
+  @media (min-width: 680px) {
+    .ctrl:nth-last-child(2) { border-bottom: 0; }
+  }
+  .ctrl-label { font-size: 14px; font-weight: 600; }
+  .ctrl-sub { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+  .seg {
+    display: inline-flex;
+    border: 1px solid var(--rule-strong);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .seg button {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .seg button[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .step-btn {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--ink);
+    font-size: 18px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .step-btn:active { background: var(--paper-soft); }
+  .step-val {
+    min-width: 28px;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .switch {
+    position: relative;
+    width: 46px;
+    height: 26px;
+    border-radius: 999px;
+    border: 1px solid var(--ink-3);
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    flex: none;
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--ink-3);
+    transition: transform 150ms ease, background 150ms ease;
+  }
+  .switch[aria-checked="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+  .switch[aria-checked="true"]::after {
+    transform: translateX(20px);
+    background: var(--paper);
+  }
+
+  .wp-price {
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 4px 0 0;
+  }
+  .wp-price span {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-2);
+    margin-left: 3px;
+  }
+  .entry.wp-picked {
+    border-bottom: 2px solid var(--accent);
+  }
+  .entry.wp-picked .wp-price {
+    color: var(--accent);
+  }
+
+  .memo-box {
+    background: transparent;
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule);
+    padding: var(--space-sm) 0;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink-2);
+    margin: var(--space-lg) 0 var(--space-md);
+  }
+  .memo-box strong { color: var(--ink); }
+
+  /* Checklist — ruled paper list */
+  .add-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .add-input {
+    flex: 1;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-bottom: 1.5px solid var(--rule-strong);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    min-width: 0;
+  }
+  .add-input:focus {
+    outline: none;
+    border-bottom-color: var(--accent);
+  }
+  .add-input::placeholder { color: var(--ink-3); }
+  .group-label {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 18px 0 4px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .chk-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 8px 2px;
+    border-bottom: 1px solid var(--rule);
+    cursor: pointer;
+  }
+  .chk-box {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 2px;
+    border: 1.5px solid var(--ink-2);
+    background: transparent;
+    flex: none;
+    position: relative;
+    cursor: pointer;
+    margin: 0;
+  }
+  .chk-box:checked {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .chk-box:checked::after {
+    content: "";
+    position: absolute;
+    left: 5.5px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid #FFFFFF;
+    border-width: 0 2px 2px 0;
+    transform: rotate(42deg);
+  }
+  .chk-text {
+    font-size: 14.5px;
+    line-height: 1.45;
+    flex: 1;
+  }
+  .chk-row.done .chk-text {
+    color: var(--ink-3);
+    text-decoration: line-through;
+  }
+  .chk-del {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--ink-3);
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .stay-note {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+  .stay-note strong { color: var(--ink); }
+
+  /* Install bar — only shown when the browser fires beforeinstallprompt */
+  .install-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-xs) var(--space-md) calc(var(--space-xs) + env(safe-area-inset-bottom));
+    background: var(--paper);
+    border-top: 1px solid var(--rule-strong);
+    box-shadow: 0 -8px 24px rgb(23 35 43 / .08);
+  }
+  .install-bar[hidden] { display: none; }
+  .install-copy {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .install-title {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .install-sub {
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--ink-3);
+  }
+  .install-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    flex-shrink: 0;
+  }
+  .install-dismiss {
+    min-height: 44px;
+    padding: 0 10px;
+    border: 0;
+    background: transparent;
+    color: var(--ink-3);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .install-btn {
+    padding: 0 16px;
+    font-size: 14px;
+  }
+  body.has-install {
+    padding-bottom: calc(var(--space-2xl) + 68px + env(safe-area-inset-bottom));
+  }
+
+  .footer-sign {
+    margin-top: 34px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    font-family: var(--pen);
+    font-size: 20px;
+    color: var(--ink-3);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- Editorial Masthead -->
+  <header class="masthead">
+    <div class="mast-meta">
+      <span>2027.01.09 (토) — 01.11 (월) · 2박 3일</span>
+      <span class="mast-dday" id="dday">D-10</span>
+    </div>
+    <div class="mast-title-row">
+      <h1 class="mast-title">1월 양양, 겨울 바다 여행 노트</h1>
+      <div class="mast-sub-row">
+        <span class="mast-sub">다이아메르 양양 바이 스테이네오 · 물치항 도보 7분</span>
+        <span class="mast-hand">바람 차가우니 실내 위주로 천천히!</span>
+      </div>
+    </div>
+    <figure class="mast-cover">
+      <img src="images/mulchi-port.jpg" alt="양양 물치항 풍경">
+      <figcaption>
+        <span>숙소 앞 물치항</span>
+        <span>분당고 출발 직행 약 2시간 12분 (196km)</span>
+      </figcaption>
+    </figure>
+    <div class="mast-foot">
+      <div class="mast-stats">
+        <span>찜 <strong id="fav-summary">0곳</strong></span>
+        <span>짐 체크 <strong id="prog-label">0 / 0</strong></span>
+      </div>
+      <span id="wp-summary" class="sec-note">워터파크 미선택</span>
+    </div>
+  </header>
+
+  <!-- Underline Navigation -->
+  <nav class="tabs" role="tablist" aria-label="여행 노트 메뉴">
+    <button class="tab" role="tab" data-tab="overview" aria-selected="true">일정·가는 길</button>
+    <button class="tab" role="tab" data-tab="waterpark" aria-selected="false">워터파크</button>
+    <button class="tab" role="tab" data-tab="places" aria-selected="false">맛집·실내</button>
+    <button class="tab" role="tab" data-tab="map" aria-selected="false">지도</button>
+    <button class="tab" role="tab" data-tab="checklist" aria-selected="false">짐 싸기</button>
+  </nav>
+
+  <!-- TAB 1: Overview & Route -->
+  <section class="panel active" id="panel-overview">
+    <div class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title">작년 이맘때 양양 날씨</h2>
+        <span class="sec-note">상세 예보는 12/31~1/1에 열려요</span>
+      </div>
+      <table class="wx-table">
+        <tbody>
+          <tr>
+            <th>1/9 (토) · 2026년</th>
+            <td class="wx-t">-4° / 4°C</td>
+            <td class="wx-c">구름 조금</td>
+          </tr>
+          <tr>
+            <th>1/10 (일) · 2026년</th>
+            <td class="wx-t">-5° / 4°C</td>
+            <td class="wx-c">눈·비·강풍</td>
+          </tr>
+          <tr>
+            <th>1/11 (월) · 2026년</th>
+            <td class="wx-t">-9° / -5°C</td>
+            <td class="wx-c">맑음·강풍</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="para">
+        양양 1월 평년 기온은 <strong>아침 -3.4° / 낮 4.5°C</strong> 정도예요. 춘천·인제 내륙은 작년 1/9 밤에 -12°C까지 떨어지고 진눈깨비가 왔으니, 가는 길엔 실내 휴게소 위주로 잡는 게 편해요.
+      </p>
+      <a class="act-link outline act-full" href="https://weather.naver.com/today/01830350" target="_blank" rel="noopener">네이버에서 최신 예보 보기 ↗</a>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title">가는 길 들를 만한 곳</h2>
+        <span class="sec-note">분당고 출발 · 날씨 고려</span>
+      </div>
+      <div class="grid-2" id="route-list"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title">숙소 메모</h2>
+        <span class="sec-hand">수영장은 따로 없음!</span>
+      </div>
+      <div class="stay-note">
+        <div><strong>다이아메르 양양 바이 스테이네오</strong> (강원 양양군 강현면 물치3길 4-57)</div>
+        <div>2026-12-23 조회 화면 기준 ₩79,365 · 남은 객실 1개 · 무료 취소 가능</div>
+        <div>숙소 자체엔 수영장이 없어서, 물놀이는 위 <strong>워터파크</strong> 탭에서 비교해 두었어요.</div>
+        <div class="entry-actions">
+          <button type="button" class="map-jump" data-map="stay">지도에서 숙소 위치 보기</button>
+          <a class="map-ext" href="https://place.map.kakao.com/240727099" target="_blank" rel="noopener">카카오맵 ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: Waterparks -->
+  <section class="panel" id="panel-waterpark">
+    <div class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title">실내 워터파크 비용 비교</h2>
+        <span class="sec-note">2026.12~2027.03 동절기 기준</span>
+      </div>
+      <div class="calc-strip">
+        <div class="ctrl">
+          <div>
+            <div class="ctrl-label">언제 갈까요</div>
+            <div class="ctrl-sub">1/9~10 주말 · 1/11 평일</div>
+          </div>
+          <div class="seg" role="group" aria-label="방문 요일">
+            <button type="button" data-day="weekend" aria-pressed="true">주말</button>
+            <button type="button" data-day="weekday" aria-pressed="false">평일</button>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div>
+            <div class="ctrl-label">구명조끼 대여</div>
+            <div class="ctrl-sub">1인 8,000원 (설악·오션월드)</div>
+          </div>
+          <button type="button" class="switch" id="vest-toggle" role="switch" aria-checked="false" aria-label="구명조끼 대여 포함"></button>
+        </div>
+        <div class="ctrl">
+          <div>
+            <div class="ctrl-label">대인</div>
+            <div class="ctrl-sub">중학생 이상</div>
+          </div>
+          <div class="stepper">
+            <button type="button" class="step-btn" data-step="adults" data-delta="-1" aria-label="대인 줄이기">−</button>
+            <span class="step-val" id="val-adults">2</span>
+            <button type="button" class="step-btn" data-step="adults" data-delta="1" aria-label="대인 늘리기">+</button>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div>
+            <div class="ctrl-label">소인</div>
+            <div class="ctrl-sub">초등학생 이하</div>
+          </div>
+          <div class="stepper">
+            <button type="button" class="step-btn" data-step="kids" data-delta="-1" aria-label="소인 줄이기">−</button>
+            <span class="step-val" id="val-kids">0</span>
+            <button type="button" class="step-btn" data-step="kids" data-delta="1" aria-label="소인 늘리기">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3" id="wp-list"></div>
+
+      <div class="memo-box">
+        <strong>미리 챙길 점</strong> 쏠비치·오션월드 온라인 특가는 <strong>방문 전날 오후 5시 마감</strong>(당일 예매 불가)이고 두 곳 모두 <strong>아쿠아슈즈</strong>가 꼭 필요해요. 오션월드는 타월 대여 1,500원 별도.
+      </div>
+      <a class="act-link accent act-full" id="wp-book-link" href="https://search.naver.com/search.naver?query=%EC%96%91%EC%96%91%20%EC%86%8D%EC%B4%88%20%EC%9B%8C%ED%84%B0%ED%8C%8C%ED%81%AC%20%EC%98%A8%EB%9D%BC%EC%9D%B8%20%EC%98%88%EB%A7%A4" target="_blank" rel="noopener">워터파크 예매처 검색 ↗</a>
+    </div>
+  </section>
+
+  <!-- TAB 3: Places & Indoor -->
+  <section class="panel" id="panel-places">
+    <div class="filters" id="place-filters" role="group" aria-label="장소 분류">
+      <button class="flt" data-filter="all" aria-pressed="true">전체</button>
+      <button class="flt" data-filter="fav" aria-pressed="false">찜한 곳</button>
+      <button class="flt" data-filter="food" aria-pressed="false">맛집</button>
+      <button class="flt" data-filter="indoor-yy" aria-pressed="false">양양·속초 실내</button>
+      <button class="flt" data-filter="indoor-gn" aria-pressed="false">강릉·동해 실내</button>
+      <button class="flt" data-filter="spot" aria-pressed="false">바다·야외</button>
+    </div>
+    <div class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title">주변 맛집 & 실내 코스</h2>
+        <span class="sec-note" id="places-count"></span>
+      </div>
+      <div class="grid-2" id="places-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: Map -->
+  <section class="panel" id="panel-map">
+    <div class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title">한눈에 보는 동선 지도</h2>
+        <span class="sec-note">실제 좌표 기반 · 웹에서도 보여요</span>
+      </div>
+      <div class="cluster-bar">
+        <div class="seg" role="group" aria-label="권역 확대">
+          <button type="button" data-view="yy" aria-pressed="true">양양·속초·고성</button>
+          <button type="button" data-view="gn" aria-pressed="false">강릉·동해</button>
+          <button type="button" data-view="all" aria-pressed="false">전체</button>
+        </div>
+        <div class="filters" id="svg-filters" style="border:0;padding:0;margin:0;gap:4px 12px">
+          <button class="flt" data-sfilter="all" aria-pressed="true">전체</button>
+          <button class="flt" data-sfilter="food-indoor" aria-pressed="false">맛집+실내</button>
+          <button class="flt" data-sfilter="food" aria-pressed="false">맛집</button>
+          <button class="flt" data-sfilter="indoor" aria-pressed="false">실내</button>
+          <button class="flt" data-sfilter="wp" aria-pressed="false">워터파크</button>
+        </div>
+      </div>
+      <div class="svg-map-wrap">
+        <svg id="cluster-svg" class="svg-map" viewBox="0 0 640 420" role="img" aria-label="양양 여행 장소 분포 및 동선 지도"></svg>
+      </div>
+      <div class="svg-legend">
+        <span class="leg-item"><i class="leg-dot" style="background:#18242C"></i>숙소(기준)</span>
+        <span class="leg-item"><i class="leg-dot" style="background:#A63D2F"></i>맛집</span>
+        <span class="leg-item"><i class="leg-dot" style="background:#2C5C4A"></i>양양·속초 실내</span>
+        <span class="leg-item"><i class="leg-dot" style="background:#2F5F8F"></i>강릉·동해 실내</span>
+        <span class="leg-item"><i class="leg-dot" style="background:#1F7A8C"></i>워터파크</span>
+        <span class="leg-item"><i class="leg-dot" style="background:#B57B1C"></i>야외·명소</span>
+        <span class="leg-item"><i class="leg-dot" style="background:#6A737A"></i>가는 길</span>
+      </div>
+      <div class="course-grid">
+        <div class="course-card" style="--course-color:#A1382A">
+          <strong><span class="course-num">01</span>물치항 도보·5분 코스 (숙소 바로 옆)</strong>
+          물치항 + 회센터/게찜 + 설악불한증막(차 5분). 저녁 식사 후 산책·찜질 묶기 딱 좋아요.
+        </div>
+        <div class="course-card" style="--course-color:#7C4F0E">
+          <strong><span class="course-num">02</span>낙산·정암 남쪽 코스 (숙소 남쪽 5~10분)</strong>
+          정암해변 → 낙산사 → 낙산해신물회 / 양양째복. 돌아오는 길에 쏠비치 오션플레이(남쪽 17분).
+        </div>
+        <div class="course-card" style="--course-color:#255543">
+          <strong><span class="course-num">03</span>속초 실내·온천 코스 (숙소 북서 16~24분)</strong>
+          얼라이브하트·바우지움·설악워터피아·국립산악박물관이 한 라인에 모여 있어요.
+        </div>
+        <div class="course-card" style="--course-color:#26537C">
+          <strong><span class="course-num">04</span>강릉 경포 실내 3종 (숙소 남쪽 50분)</strong>
+          아르떼뮤지엄·경포아쿠아리움·참소리박물관이 도보권으로 붙어 있어 비·눈 올 때 하루 코스.
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title">선택한 장소 상세 지도</h2>
+        <span class="sec-note">핀이나 아래 목록을 누르면 옮겨가요</span>
+      </div>
+      <div class="map-frame-wrap">
+        <iframe id="live-map" class="map-frame" src="https://maps.google.com/maps?q=38.158468,128.607781&amp;z=15&amp;hl=ko&amp;output=embed" title="선택한 장소 지도" loading="lazy"></iframe>
+      </div>
+      <div class="map-info">
+        <div>
+          <div class="map-info-name"><span id="map-cur-name">다이아메르 양양 바이 스테이네오</span><span class="map-dist-badge" id="map-cur-dist">기준 위치</span></div>
+          <div class="map-info-addr" id="map-cur-addr">강원특별자치도 양양군 강현면 물치3길 4-57</div>
+        </div>
+        <a class="act-link outline" id="map-cur-link" href="https://place.map.kakao.com/240727099" target="_blank" rel="noopener">카카오맵에서 열기</a>
+      </div>
+      <p class="map-info-note">위 <strong>한눈에 보는 동선 지도</strong>는 오프라인에서도 그대로 보이고, 바로 위 상세 핀 지도는 구글 지도를 불러와요(인터넷 연결 필요).</p>
+    </div>
+
+    <div class="sec">
+      <div class="filters" id="map-filters" role="group" aria-label="지도 분류">
+        <button class="flt" data-mfilter="all" aria-pressed="true">전체 (26)</button>
+        <button class="flt" data-mfilter="stay" aria-pressed="false">숙소</button>
+        <button class="flt" data-mfilter="route" aria-pressed="false">가는 길</button>
+        <button class="flt" data-mfilter="wp" aria-pressed="false">워터파크</button>
+        <button class="flt" data-mfilter="food" aria-pressed="false">맛집</button>
+        <button class="flt" data-mfilter="indoor-yy" aria-pressed="false">양양·속초 실내</button>
+        <button class="flt" data-mfilter="indoor-gn" aria-pressed="false">강릉·동해 실내</button>
+        <button class="flt" data-mfilter="spot" aria-pressed="false">바다·야외</button>
+      </div>
+      <div class="map-list" id="map-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: Checklist -->
+  <section class="panel" id="panel-checklist">
+    <div class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title">출발 전 짐 싸기 메모</h2>
+        <span class="sec-note" id="chk-count">0 / 0</span>
+      </div>
+      <form class="add-form" id="add-form">
+        <input class="add-input" id="add-input" type="text" placeholder="더 챙길 것 적어두기 (예: 보조배터리, 선글라스)" maxlength="50">
+        <button class="act-link" type="submit">적기</button>
+      </form>
+      <div id="chk-container"></div>
+    </div>
+  </section>
+
+  <footer class="footer-sign">
+    <span>양양 2박 3일 메모</span>
+    <span>2027.01</span>
+  </footer>
+</div>
+
+<div class="install-bar" id="install-bar" role="region" aria-label="앱 설치" hidden>
+  <div class="install-copy">
+    <span class="install-title">양양 여행 보드 설치</span>
+    <span class="install-sub">홈 화면에 두면 오프라인에서도 열려요</span>
+  </div>
+  <div class="install-actions">
+    <button type="button" class="install-dismiss" id="install-dismiss">닫기</button>
+    <button type="button" class="act-link accent install-btn" id="install-btn">앱으로 설치</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  // Per-key localStorage helpers (writes only on user interaction)
+  function lsGet(k, fallback) {
+    try {
+      var v = localStorage.getItem(k);
+      return v === null ? fallback : v;
+    } catch (e) { return fallback; }
+  }
+  function lsSet(k, v) {
+    try { localStorage.setItem(k, String(v)); } catch (e) {}
+  }
+  function lsDel(k) {
+    try { localStorage.removeItem(k); } catch (e) {}
+  }
+
+  function updateDday() {
+    var now = new Date();
+    var start = new Date(2027, 0, 9);
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var diff = Math.round((start - today) / 86400000);
+    var el = document.getElementById('dday');
+    if (diff > 0) el.textContent = 'D-' + diff;
+    else if (diff === 0) el.textContent = 'D-Day';
+    else if (diff >= -2) el.textContent = (1 - diff) + '일차';
+    else el.textContent = '다녀옴';
+  }
+  updateDday();
+
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  function setTab(name) {
+    tabBtns.forEach(function(b) {
+      b.setAttribute('aria-selected', b.dataset.tab === name ? 'true' : 'false');
+    });
+    document.querySelectorAll('.panel').forEach(function(p) {
+      p.classList.toggle('active', p.id === 'panel-' + name);
+    });
+    try { sessionStorage.setItem('active_tab', name); } catch (e) {}
+  }
+  tabBtns.forEach(function(b) {
+    b.addEventListener('click', function() { setTab(b.dataset.tab); });
+  });
+  try {
+    var savedTab = sessionStorage.getItem('active_tab');
+    if (savedTab && document.getElementById('panel-' + savedTab)) setTab(savedTab);
+  } catch (e) {}
+
+  var ROUTES = [
+    {
+      id: 'naerincheon',
+      name: '인제 내린천휴게소 (양양방향)',
+      img: 'images/naerincheon.jpg',
+      status: '추천 1순위',
+      statusCls: 'st-ok',
+      meta: '분당고 102분 · 숙소 38분 · 우회 없음',
+      note: '서울양양고속도로 위라 눈·한파에도 야외 이동 없이 따뜻하게 쉬어 가기 좋아요.'
+    },
+    {
+      id: 'samaksan',
+      name: '춘천 삼악산 호수케이블카',
+      img: 'images/samaksan.jpg',
+      status: '추천 2순위',
+      statusCls: 'st-ok',
+      meta: '분당고 86분 · 숙소 93분 · +47분',
+      note: '실내 캐빈이라 추위 부담이 적어요. 강풍 시 운휴 여부만 당일 확인.'
+    },
+    {
+      id: 'birch',
+      name: '인제 원대리 자작나무숲',
+      img: 'images/birch-forest.jpg',
+      status: '날씨 확인',
+      statusCls: 'st-warn',
+      meta: '분당고 132분 · 숙소 66분 · 토요일 09~14시',
+      note: '설경은 예쁘지만 영하권·빙판이 잦아서 아이젠·방한화 필수.'
+    },
+    {
+      id: 'jadegarden',
+      name: '제이드가든 수목원',
+      img: 'images/jadegarden.jpg',
+      status: '겨울 비추천',
+      statusCls: 'st-no',
+      meta: '분당고 81분 · 숙소 100분 · 전면 야외',
+      note: '전면 야외 산책 코스라 1월 한파 땐 체감 추위가 커요.'
+    }
+  ];
+
+  var WATERPARKS = [
+    {
+      id: 'oceanplay',
+      name: '쏠비치 양양 오션플레이',
+      img: 'images/oceanplay.jpg',
+      meta: '숙소 차로 17분 · 11.1km · 평점 4.2',
+      rates: { weekend: [33000, 27000], weekday: [30000, 24000] },
+      vest: false,
+      note: '온라인 특가 기준. 전날 17:00 마감 · 아쿠아슈즈 필수.'
+    },
+    {
+      id: 'waterpia',
+      name: '한화리조트 설악워터피아',
+      img: 'images/waterpia.jpg',
+      meta: '숙소 차로 20분 · 12.3km · 평점 4.3',
+      rates: { weekend: [38000, 33000], weekday: [38000, 33000] },
+      vest: true,
+      note: '온라인 할인 근사치 (주간 정상가 대인 62,000·소인 53,000원). 나이트스파 대인 42,000원.'
+    },
+    {
+      id: 'oceanworld',
+      name: '비발디파크 오션월드',
+      img: 'images/oceanworld.jpg',
+      meta: '분당고 87분 · 숙소 93분 · 평점 4.3',
+      rates: { weekend: [36000, 30000], weekday: [33000, 27000] },
+      vest: true,
+      note: '가는 길 경유 가능. 전날 17:00 마감 · 아쿠아슈즈 필수 · 타월 1,500원.'
+    }
+  ];
+
+  var PLACES = [
+    {
+      id: 'mulchi-hoe', cat: 'food', name: '물치항회센터', img: 'images/mulchi-hoe.jpg', meta: '도보 7분', status: '1/9~11 영업', statusCls: 'st-ok', note: '숙소 바로 앞. 둘째 화·수 휴무.',
+      cost: '회 시세 별도 · 상차림/매운탕 따로 계산 · 주차 무료',
+      pro: '활어 신선도 좋고 여러 점포 비교 가능. 바다 바로 앞 항구 분위기.',
+      con: '신축 공사 중 임시 매장 운영(어수선·비위생 지적). 타 지역 대비 가격 높은 편, 아이 메뉴 없음, 매운탕 대기 있음(개장 여부 033-673-2556 확인).'
+    },
+    {
+      id: 'mulchi-crab', cat: 'food', name: '물치게찜', img: 'images/mulchi-crab.jpg', meta: '도보 7분', status: '1/9~11 영업', statusCls: 'st-ok', note: '따뜻한 대게·홍게찜. 추운 날 저녁으로 딱.',
+      cost: '게찜 시세 확인 필요 · 주차 무료(방파제 인접)',
+      pro: '섭해장국·생선구이·게딱지볶음밥까지 맛 호평(구글 4.3). 주차 편하고 접근성 좋음.',
+      con: '물회에서 비린내 느꼈다는 후기 있음. 게찜은 시세 변동이라 주문 전 총액 확인 필요.'
+    },
+    {
+      id: 'yangyang-jjaebok', cat: 'food', name: '양양째복', img: 'images/yangyang-jjaebok.jpg', meta: '차로 5분', status: '1/9~11 영업', statusCls: 'st-ok', note: '국물 요리로 인기. 화요일 휴무 · 브레이크 15~17시.',
+      cost: '째복국 14,000 · 덮밥 16,000 · 문어물회 17,000 · 탕 소 30,000원',
+      pro: '조개 해감 깔끔·반찬 정갈, 국물이 시원해 재방문 후기 다수(네이버 4.56).',
+      con: '인기 시간대 대기 줄 발생 가능. 간혹 째복 특유의 비린 맛 언급, 브레이크타임(15~17시) 주의.'
+    },
+    {
+      id: 'naksan-mulhoe', cat: 'food', name: '낙산해신물회', img: 'images/naksan-mulhoe.jpg', meta: '차로 10분', status: '1/9~11 영업', statusCls: 'st-ok', note: '낙산사 들를 때 같이 가기 좋아요.',
+      cost: '물회 20,000~22,000 · 오징어물회 27,000 · 섭국 15,000 · 전복죽 16,000원',
+      pro: '넓고 쾌적한 실내·신선한 횟감·회전율 빠름(네이버 4.79). 올데이 속초패스 식혜 서비스.',
+      con: '점심 피크·주말 웨이팅 있음(테이블링 원격줄서기 권장). 바다뷰 3층은 주말 한정, 평일 1층은 주차장이 더 잘 보임.'
+    },
+    {
+      id: 'aliveheart', cat: 'indoor-yy', name: '얼라이브하트', img: 'images/aliveheart.jpg', meta: '차로 16분 · 평점 4.1', status: '매일 10~18시', statusCls: 'st-ok', note: '실내 착시·체험 포토존. 날씨 상관없음.',
+      cost: '현장 12,000(네이버 11,000) · 다이나믹메이즈 패키지 14,000~15,000원',
+      pro: '트릭아트 사진 건지기 좋고, 메이즈와 묶으면 가족·친구끼리 활동감 있게 즐기기 좋음.',
+      con: '단순 트릭아트는 금방 둘러볼 수 있고, 메이즈는 내부 화장실 없음·중간 퇴장 시 재입장 불가. 온라인 예매해도 현장 발권 대기, 양말 별도(3,000원).'
+    },
+    {
+      id: 'museumx', cat: 'indoor-yy', name: '뮤지엄엑스', img: 'images/museumx.jpg', meta: '차로 18분 · 평점 4.6', status: '매일 10~18시', statusCls: 'st-ok', note: '미디어아트 체험 전시. 평점 제일 높음.',
+      cost: '기본 대인 23,000 · 소인 19,000 (AI패키지 대인 30,000원) · 숙소 제휴 할인',
+      pro: '만지고 그리는 체험이 많아 1.5~2시간 알차게 보냄. 어른·아이 만족도 높음.',
+      con: '전시장 내부 화장실 없음·조명 매우 어두움(유모차 불가). 인기 시간대 주차 만차 및 체험 대기, 내부 카페 가격대 높음.'
+    },
+    {
+      id: 'mountain-museum', cat: 'indoor-yy', name: '국립산악박물관', img: 'images/mountain-museum.jpg', meta: '차로 19분 · 평점 4.2', status: '1/11(월) 휴무', statusCls: 'st-warn', note: '토·일요일 추천. 실내 클라이밍·전시.',
+      cost: '입장료·주차·클라이밍 실내화 모두 무료 (양말만 준비)',
+      pro: '무료인데도 볼더링·기획전(히말라야전 ~1/24) 알차 기대 이상이라는 후기 다수.',
+      con: '고산체험실은 만 10세+ 사전예약(숲나들e) 없으면 이용 불가. 3층 역사 전시는 어린아이엔 다소 어려움, 과거 일부 층 냉방 고장 사례 있음.'
+    },
+    {
+      id: 'bauzium', cat: 'indoor-yy', name: '바우지움조각미술관', img: 'images/bauzium.jpg', meta: '차로 24분 · 평점 4.1', status: '1/11(월) 휴무', statusCls: 'st-warn', note: '실내 조각 전시 + 건축 감상. 입장마감 17:00.',
+      cost: '일반 13,000(아메리카노 1잔 포함) · 초중고 7,000 · 유아 5,000원',
+      pro: '울산바위 뷰와 자연석 담장·조각이 어우러진 조용한 휴식 공간. 커피 포함 가성비 괜찮음.',
+      con: '주변 공영주차장 없음(성수기 주말 진입로·주차 혼잡 가능). 유모차 대여 없음, 겨울엔 야외 정원 산책이 춥고 체험 요소는 적은 편.'
+    },
+    {
+      id: 'seorak-sauna', cat: 'indoor-yy', name: '설악불한증막', img: 'images/seorak-sauna.jpg', meta: '차로 5분 · 평점 3.6', status: '24시간', statusCls: 'st-ok', note: '숙소에서 제일 가까운 찜질·휴식 공간.',
+      cost: '대인 15,000 · 소인 10,000 (12시간 초과 +15,000) · 계란 3개 2,000 · 식혜 4,000원',
+      pro: '소나무 장작 85도 숯가마 땀빼기·먹거리 호평(네이버 4.71). 24시간 운영.',
+      con: '탕 없이 샤워실만 있음·시설 다소 노후·세면도구 지참. 공용 수면실 밝고 좁다는 평, 12/26 전참시 방영으로 주말 혼잡·만차 주의.'
+    },
+    {
+      id: 'arte-museum', cat: 'indoor-gn', name: '아르떼뮤지엄 강릉', img: 'images/arte-museum.jpg', meta: '차로 51분 · 평점 4.6', status: '매일 10~20시', statusCls: 'st-ok', note: '강릉 경포 실내 미디어아트 대표 코스.',
+      cost: '성인 19,000 · 청소년 15,000 · 어린이 12,000(카페 +3,000) · 주차 무료',
+      pro: '벽·바닥 가득한 영상·사운드 몰입감과 사진 결과물 칭찬 많음(클룩 4.9).',
+      con: '주말·휴가철 혼잡해 사진에 타인이 걸리고 앉을 자리 부족. 입장료 부담·한 번 보면 끝난다는 느낌(체류 1~2시간), 재입장 불가.'
+    },
+    {
+      id: 'gyeongpo-aqua', cat: 'indoor-gn', name: '경포아쿠아리움', img: 'images/gyeongpo-aqua.jpg', meta: '차로 50분 · 평점 4.0', status: '매일 10~18시', statusCls: 'st-ok', note: '아르떼뮤지엄·참소리랑 바로 붙어 있음.',
+      cost: '현장 성인 20,000 · 청소년 18,000 · 어린이 16,000(온라인 약 15%↓) · 먹이 1,000원 · 주차 무료',
+      pro: '수달·펭귄 먹이시간 맞추면 볼거리 알차고 수유실 등 편의 깔끔.',
+      con: '타 대형 아쿠아리움 대비 규모 작음(실내 약 40분). 일부 수조(물범)가 뿌옇고 이끼 낀 상태 아쉽다는 후기, 먹이·키즈카페 별도 비용.'
+    },
+    {
+      id: 'chamsori', cat: 'indoor-gn', name: '참소리축음기 & 에디슨박물관', img: 'images/chamsori.jpg', meta: '차로 49분 · 평점 4.4', status: '1/9~11 영업', statusCls: 'st-ok', note: '화요일 휴무. 경포 3곳 묶기 좋아요.',
+      cost: '성인 17,000~18,000 · 청소년 14,000~15,000 · 어린이 10,000~11,000 · 공영주차 무료',
+      pro: '100년 넘은 축음기·에디슨 유물 규모와 아날로그 음향 감상에 어른 만족도 높음.',
+      con: '해설사 동행 방식이라 자유 관람 어렵고 대부분 사진 촬영 금지. 입장료가 다소 비싸게 느껴질 수 있고 아이들은 시큰둥할 수 있음.'
+    },
+    {
+      id: 'haslla', cat: 'indoor-gn', name: '하슬라아트월드', img: 'images/haslla.jpg', meta: '차로 72분 · 평점 4.3', status: '매일 09~18시', statusCls: 'st-ok', note: '실내 미술관 비중 크고 오션뷰 포토존 있음.',
+      cost: '일반권 현장 17,000(온라인 15,000) · 오션스퀘어 통합 22,000(온라인 20,000) · 주차 무료',
+      pro: '동해 절벽 뷰·피노키오관 반응 최고, 포토존 많아 1.5~2시간 금방 감.',
+      con: '층마다 계단 많고 일방향 동선이라 유모차·무릎 불편 시 힘듦. 관람 2일 전~당일 환불 불가, 겨울 야외 전망대는 매우 추움.'
+    },
+    {
+      id: 'cheongok-cave', cat: 'indoor-gn', name: '천곡황금박쥐동굴', img: 'images/cheongok-cave.jpg', meta: '차로 68분 · 평점 4.3', status: '매일 09~18시', statusCls: 'st-ok', note: '겨울에도 동굴 안 14~15°C로 포근해요.',
+      cost: '어른 5,000(동해사랑상품권 2,000 환급) · 청소년 3,000 · 주차 소형 1,000원',
+      pro: '입장료 부담 없고 도심 접근성 좋아 30~40분 가볍게 둘러보기 좋음.',
+      con: '바닥 젖고 미끄러우며 낮은 바위 많아 안전모 쓰고도 머리 조심. 큰 동굴 대비 규모 작고 휠체어·유모차 불가, 황금박쥐는 겨울잠 중.'
+    },
+    {
+      id: 'mulchi-port', cat: 'spot', name: '물치항', img: 'images/mulchi-port.jpg', meta: '도보 7분', status: '야외', statusCls: 'st-warn', note: '숙소 근처 산책·등대 뷰.',
+      cost: '입장 무료 · 공영주차장(63면) 무료',
+      pro: '전망대·방파제 산책과 파도 소리 즐기기 좋고 화장실·전기차 충전소 깔끔.',
+      con: '규모가 작은 포구라 볼거리는 소소한 편. 성수기·주말 오후엔 공영주차장 만차 잦고, 겨울엔 바닷바람 강해 오래 머물기 추움.'
+    },
+    {
+      id: 'jeongam-beach', cat: 'spot', name: '정암해변', img: 'images/jeongam-beach.jpg', meta: '차로 6분', status: '야외', statusCls: 'st-warn', note: '조용한 겨울 동해 해변.',
+      cost: '입장 무료 · 공영주차장(75면) 무료',
+      pro: '한적한 몽돌소리길 데크와 벤치·그네 관리 잘 돼 있어 조용히 바다 보기 좋음(구글 4.5).',
+      con: '솔숲 그늘·실내 쉼터 적고 몽돌 위는 걷기 불편함. 일부 데크 구간 폐쇄 이력, 겨울엔 바닷바람 체감 추위 큼.'
+    },
+    {
+      id: 'naksansa', cat: 'spot', name: '낙산사', img: 'images/naksansa.jpg', meta: '차로 8분', status: '야외', statusCls: 'st-warn', note: '동절기 17:00 마감. 홍련암·의상대 바다 전망.',
+      cost: '입장 무료 · 사찰 주차장 승용차 5,000원 정액 (해변 공영 무료 도보 15분)',
+      pro: '설악산과 동해를 함께 보는 풍광 뛰어나고 이른 아침 일출 산책 추천.',
+      con: '바람 막아줄 곳 없어 겨울 체감 추위 심함(패딩·장갑 필수). 의상대주차장 11시 이후 대기 잦고, 주차비 5,000원 비싸다는 평.'
+    },
+    {
+      id: 'seorak-cablecar', cat: 'spot', name: '설악산 케이블카', img: 'images/seorak-cablecar.jpg', meta: '차로 23분', status: '강풍 확인', statusCls: 'st-warn', note: '권금성 전망. 강풍 불면 운휴.',
+      cost: '왕복 대인 16,000 · 소인 12,000(현장 구매만) · 신흥사 주차장 6,000원',
+      pro: '편도 5분 만에 능선·동해 조망 최고. 등산 없이 설악산 느낌 만끽 가능.',
+      con: '사전 예약 불가(주말 대기 길 수 있음)·강풍 시 운휴. 상부 바위·계단 미끄럽고 유모차 불가, 권금성 화장실 불편해 하부 이용 권장.'
+    }
+  ];
+
+  var DEFAULT_CHECKS = [
+    { group: '예약 · 확인', items: [
+      { id: 'stay_confirm', text: '다이아메르 양양 객실 확정 여부 확인 (화면 기준 ₩79,365)' },
+      { id: 'wp_book', text: '워터파크 온라인 특가 예매 (방문 전날 오후 5시 마감)' },
+      { id: 'wx_check', text: '1/1 무렵 1/9~11 상세 일별 날씨 다시 확인' }
+    ]},
+    { group: '한파 · 눈 대비', items: [
+      { id: 'warm_wear', text: '두꺼운 아우터·장갑·목도리·핫팩' },
+      { id: 'car_winter', text: '차량 월동 점검 (워셔액·타이어·필요시 체인)' },
+      { id: 'crampons', text: '아이젠·방한화 (자작나무숲 갈 경우)' }
+    ]},
+    { group: '워터파크 준비물', items: [
+      { id: 'swimsuit', text: '수영복·수모 또는 캡모자' },
+      { id: 'aquashoes', text: '아쿠아슈즈 (쏠비치·오션월드 필수)' },
+      { id: 'waterproof', text: '방수팩·여벌 옷·세면도구' }
+    ]}
+  ];
+
+  var LOCATIONS = {
+    'stay':            { name: '다이아메르 양양 바이 스테이네오', cat: 'stay',      catLabel: '숙소',         lat: 38.158468, lng: 128.607781, zoom: 15, addr: '강원특별자치도 양양군 강현면 물치3길 4-57', url: 'https://place.map.kakao.com/240727099' },
+    'naerincheon':     { name: '인제 내린천휴게소 (양양방향)',   cat: 'route',     catLabel: '가는 길',      lat: 37.916229, lng: 128.287769, zoom: 14, addr: '강원특별자치도 인제군 상남면 서울양양고속도로 117', url: 'https://place.map.kakao.com/1925596434' },
+    'samaksan':        { name: '춘천 삼악산 호수케이블카',       cat: 'route',     catLabel: '가는 길',      lat: 37.864334, lng: 127.691293, zoom: 14, addr: '강원특별자치도 춘천시 스포츠타운길 245', url: 'https://place.map.kakao.com/1147568611' },
+    'birch':           { name: '인제 원대리 자작나무숲',         cat: 'route',     catLabel: '가는 길',      lat: 37.988191, lng: 128.198988, zoom: 13, addr: '강원특별자치도 인제군 인제읍 원대리 산 75-22', url: 'https://place.map.kakao.com/27301455' },
+    'jadegarden':      { name: '제이드가든 수목원',              cat: 'route',     catLabel: '가는 길',      lat: 37.832747, lng: 127.542141, zoom: 14, addr: '강원특별자치도 춘천시 남산면 햇골길 80', url: 'https://place.map.kakao.com/11209011' },
+    'oceanplay':       { name: '쏠비치 양양 오션플레이',         cat: 'wp',        catLabel: '워터파크',     lat: 38.088012, lng: 128.666702, zoom: 15, addr: '강원특별자치도 양양군 손양면 선사유적로 678', url: 'https://place.map.kakao.com/13330982' },
+    'waterpia':        { name: '한화리조트 설악워터피아',        cat: 'wp',        catLabel: '워터파크',     lat: 38.208067, lng: 128.527533, zoom: 15, addr: '강원특별자치도 속초시 미시령로2983번길 88', url: 'https://place.map.kakao.com/10482115' },
+    'oceanworld':      { name: '비발디파크 오션월드',            cat: 'wp',        catLabel: '워터파크',     lat: 37.649953, lng: 127.686912, zoom: 14, addr: '강원특별자치도 홍천군 서면 한치골길 262', url: 'https://place.map.kakao.com/7813421' },
+    'mulchi-hoe':      { name: '물치항회센터',                   cat: 'food',      catLabel: '맛집',         lat: 38.156056, lng: 128.610117, zoom: 16, addr: '강원특별자치도 양양군 강현면 동해대로 3584', url: 'https://place.map.kakao.com/11633777' },
+    'mulchi-crab':     { name: '물치게찜',                       cat: 'food',      catLabel: '맛집',         lat: 38.156103, lng: 128.609648, zoom: 16, addr: '강원특별자치도 양양군 강현면 동해대로 3584-1', url: 'https://place.map.kakao.com/26067785' },
+    'yangyang-jjaebok':{ name: '양양째복',                       cat: 'food',      catLabel: '맛집',         lat: 38.128130, lng: 128.622493, zoom: 16, addr: '강원특별자치도 양양군 강현면 동해대로 3234', url: 'https://place.map.kakao.com/1750129862' },
+    'naksan-mulhoe':   { name: '낙산해신물회',                   cat: 'food',      catLabel: '맛집',         lat: 38.117846, lng: 128.632621, zoom: 16, addr: '강원특별자치도 양양군 강현면 해맞이길 42-2', url: 'https://place.map.kakao.com/457951335' },
+    'aliveheart':      { name: '얼라이브하트',                   cat: 'indoor-yy', catLabel: '양양·속초 실내', lat: 38.205551, lng: 128.517384, zoom: 15, addr: '강원특별자치도 속초시 원암학사평길 88', url: 'https://place.map.kakao.com/27351432' },
+    'museumx':         { name: '뮤지엄엑스',                     cat: 'indoor-yy', catLabel: '양양·속초 실내', lat: 38.218853, lng: 128.592103, zoom: 15, addr: '강원특별자치도 속초시 중앙로 338', url: 'https://place.map.kakao.com/1673503309' },
+    'mountain-museum': { name: '국립산악박물관',                 cat: 'indoor-yy', catLabel: '양양·속초 실내', lat: 38.202686, lng: 128.540613, zoom: 15, addr: '강원특별자치도 속초시 미시령로 3054', url: 'https://place.map.kakao.com/25625906' },
+    'bauzium':         { name: '바우지움조각미술관',             cat: 'indoor-yy', catLabel: '양양·속초 실내', lat: 38.212500, lng: 128.514934, zoom: 15, addr: '강원특별자치도 고성군 토성면 원암온천3길 37', url: 'https://place.map.kakao.com/26879737' },
+    'seorak-sauna':    { name: '설악불한증막',                   cat: 'indoor-yy', catLabel: '양양·속초 실내', lat: 38.150468, lng: 128.596406, zoom: 15, addr: '강원특별자치도 양양군 강현면 강선중앙길 9', url: 'https://place.map.kakao.com/9168038' },
+    'arte-museum':     { name: '아르떼뮤지엄 강릉',              cat: 'indoor-gn', catLabel: '강릉·동해 실내', lat: 37.791698, lng: 128.907534, zoom: 15, addr: '강원특별자치도 강릉시 난설헌로 131', url: 'https://place.map.kakao.com/2115731103' },
+    'gyeongpo-aqua':   { name: '경포아쿠아리움',                 cat: 'indoor-gn', catLabel: '강릉·동해 실내', lat: 37.790807, lng: 128.906370, zoom: 15, addr: '강원특별자치도 강릉시 난설헌로 131', url: 'https://place.map.kakao.com/1205517587' },
+    'chamsori':        { name: '참소리축음기 & 에디슨박물관',    cat: 'indoor-gn', catLabel: '강릉·동해 실내', lat: 37.797344, lng: 128.897099, zoom: 15, addr: '강원특별자치도 강릉시 경포로371번길 26', url: 'https://place.map.kakao.com/25045794' },
+    'haslla':          { name: '하슬라아트월드',                 cat: 'indoor-gn', catLabel: '강릉·동해 실내', lat: 37.705830, lng: 129.009486, zoom: 15, addr: '강원특별자치도 강릉시 강동면 율곡로 1441', url: 'https://place.map.kakao.com/8143646' },
+    'cheongok-cave':   { name: '천곡황금박쥐동굴',               cat: 'indoor-gn', catLabel: '강릉·동해 실내', lat: 37.517346, lng: 129.110164, zoom: 15, addr: '강원특별자치도 동해시 동굴로 50', url: 'https://place.map.kakao.com/8100113' },
+    'mulchi-port':     { name: '물치항',                         cat: 'spot',      catLabel: '바다·야외',    lat: 38.155694, lng: 128.609994, zoom: 15, addr: '강원특별자치도 양양군 강현면 동해대로 3580', url: 'https://place.map.kakao.com/14080355' },
+    'jeongam-beach':   { name: '정암해변',                       cat: 'spot',      catLabel: '바다·야외',    lat: 38.138635, lng: 128.616144, zoom: 15, addr: '강원특별자치도 양양군 강현면 정암리', url: 'https://place.map.kakao.com/8497343' },
+    'naksansa':        { name: '낙산사',                         cat: 'spot',      catLabel: '바다·야외',    lat: 38.125433, lng: 128.627995, zoom: 15, addr: '강원특별자치도 양양군 강현면 낙산사로 100', url: 'https://place.map.kakao.com/8225120' },
+    'seorak-cablecar': { name: '설악산 케이블카',                cat: 'spot',      catLabel: '바다·야외',    lat: 38.173123, lng: 128.489091, zoom: 14, addr: '강원특별자치도 속초시 설악산로 1085', url: 'https://place.map.kakao.com/7949134' }
+  };
+
+  function mapActionsHtml(id) {
+    var loc = LOCATIONS[id];
+    if (!loc) return '';
+    return '<div class="entry-actions">' +
+      '<button type="button" class="map-jump" data-map="' + id + '">지도에서 보기</button>' +
+      '<a class="map-ext" href="' + loc.url + '" target="_blank" rel="noopener">카카오맵 ↗</a>' +
+    '</div>';
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function renderRoutes() {
+    var box = document.getElementById('route-list');
+    box.innerHTML = ROUTES.map(function(r) {
+      return '<article class="entry">' +
+        '<img class="entry-img" src="' + r.img + '" alt="' + escapeHtml(r.name) + '" loading="lazy">' +
+        '<div class="entry-top">' +
+          '<div class="entry-name">' + escapeHtml(r.name) + '</div>' +
+          '<span class="status-txt ' + r.statusCls + '">' + escapeHtml(r.status) + '</span>' +
+        '</div>' +
+        '<div class="entry-meta">' + escapeHtml(r.meta) + '</div>' +
+        '<div class="entry-note">' + escapeHtml(r.note) + '</div>' +
+        mapActionsHtml(r.id) +
+      '</article>';
+    }).join('');
+  }
+
+  function fmt(n) { return n.toLocaleString('ko-KR'); }
+  function renderWaterparks() {
+    var day = lsGet('wp_day', 'weekend');
+    var adults = Math.max(0, parseInt(lsGet('wp_adults', '2'), 10) || 0);
+    var kids = Math.max(0, parseInt(lsGet('wp_kids', '0'), 10) || 0);
+    var vest = lsGet('wp_vest', '0') === '1';
+    var picked = lsGet('wp_choice', '');
+
+    document.querySelectorAll('[data-day]').forEach(function(b) {
+      b.setAttribute('aria-pressed', b.dataset.day === day ? 'true' : 'false');
+    });
+    document.getElementById('val-adults').textContent = adults;
+    document.getElementById('val-kids').textContent = kids;
+    document.getElementById('vest-toggle').setAttribute('aria-checked', vest ? 'true' : 'false');
+
+    var pickedName = '워터파크 미선택';
+    var box = document.getElementById('wp-list');
+    box.innerHTML = WATERPARKS.map(function(w) {
+      var r = w.rates[day];
+      var base = r[0] * adults + r[1] * kids;
+      var vestCost = (vest && w.vest) ? 8000 * (adults + kids) : 0;
+      var total = base + vestCost;
+      var isPicked = picked === w.id;
+      if (isPicked) pickedName = w.name + ' 선택';
+      return '<article class="entry ' + (isPicked ? 'wp-picked' : '') + '">' +
+        '<img class="entry-img" src="' + w.img + '" alt="' + escapeHtml(w.name) + '" loading="lazy">' +
+        '<div class="entry-name">' + escapeHtml(w.name) + '</div>' +
+        '<div class="entry-meta">' + escapeHtml(w.meta) + '</div>' +
+        '<div class="wp-price">' + fmt(total) + '<span>원</span></div>' +
+        '<div class="entry-meta">대인 ' + fmt(r[0]) + ' · 소인 ' + fmt(r[1]) + (vestCost ? ' + 조끼 ' + fmt(vestCost) : '') + '</div>' +
+        '<div class="entry-note">' + escapeHtml(w.note) + '</div>' +
+        mapActionsHtml(w.id) +
+        '<button type="button" class="act-link ' + (isPicked ? 'accent' : 'outline') + '" data-pick="' + w.id + '" style="margin-top:8px">' +
+          (isPicked ? '선택해 둠' : '여기로 고르기') +
+        '</button>' +
+      '</article>';
+    }).join('');
+    document.getElementById('wp-summary').textContent = pickedName;
+
+    var bookLink = document.getElementById('wp-book-link');
+    if (bookLink) {
+      var pickedWp = null;
+      WATERPARKS.forEach(function(w) { if (w.id === picked) pickedWp = w; });
+      if (pickedWp) {
+        bookLink.href = 'https://search.naver.com/search.naver?query=' + encodeURIComponent(pickedWp.name + ' 온라인 예매');
+        bookLink.textContent = pickedWp.name + ' 예매처 검색 ↗';
+      } else {
+        bookLink.href = 'https://search.naver.com/search.naver?query=' + encodeURIComponent('양양 속초 워터파크 온라인 예매');
+        bookLink.textContent = '워터파크 예매처 검색 ↗';
+      }
+    }
+
+    box.querySelectorAll('[data-pick]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var next = lsGet('wp_choice', '') === btn.dataset.pick ? '' : btn.dataset.pick;
+        if (next) lsSet('wp_choice', next); else lsDel('wp_choice');
+        renderWaterparks();
+      });
+    });
+  }
+
+  document.querySelectorAll('[data-day]').forEach(function(b) {
+    b.addEventListener('click', function() {
+      lsSet('wp_day', b.dataset.day);
+      renderWaterparks();
+    });
+  });
+  document.getElementById('vest-toggle').addEventListener('click', function() {
+    var cur = lsGet('wp_vest', '0') === '1';
+    lsSet('wp_vest', cur ? '0' : '1');
+    renderWaterparks();
+  });
+  document.querySelectorAll('[data-step]').forEach(function(b) {
+    b.addEventListener('click', function() {
+      var key = b.dataset.step === 'adults' ? 'wp_adults' : 'wp_kids';
+      var def = b.dataset.step === 'adults' ? 2 : 0;
+      var cur = parseInt(lsGet(key, String(def)), 10);
+      if (isNaN(cur)) cur = def;
+      var next = Math.min(12, Math.max(0, cur + parseInt(b.dataset.delta, 10)));
+      lsSet(key, String(next));
+      renderWaterparks();
+    });
+  });
+
+  var activeFilter = 'all';
+  function countFavs() {
+    var n = 0;
+    PLACES.forEach(function(p) { if (lsGet('fav_' + p.id, '0') === '1') n++; });
+    document.getElementById('fav-summary').textContent = n + '곳';
+  }
+  function renderPlaces() {
+    var list = PLACES.filter(function(p) {
+      if (activeFilter === 'all') return true;
+      if (activeFilter === 'fav') return lsGet('fav_' + p.id, '0') === '1';
+      return p.cat === activeFilter;
+    });
+    document.getElementById('places-count').textContent = list.length + '곳';
+    var box = document.getElementById('places-list');
+    if (!list.length) {
+      box.innerHTML = '<p class="para">아직 찜한 곳이 없어요. 마음에 드는 곳 옆의 하트를 눌러 담아 두세요.</p>';
+      countFavs();
+      return;
+    }
+    box.innerHTML = list.map(function(p) {
+      var fav = lsGet('fav_' + p.id, '0') === '1';
+      return '<article class="entry">' +
+        '<img class="entry-img" src="' + p.img + '" alt="' + escapeHtml(p.name) + '" loading="lazy">' +
+        '<div class="entry-top">' +
+          '<div class="entry-name">' + escapeHtml(p.name) + '</div>' +
+          '<button type="button" class="fav-btn" data-fav="' + p.id + '" aria-pressed="' + (fav ? 'true' : 'false') + '" aria-label="' + escapeHtml(p.name) + ' 찜하기">' +
+            (fav ? '♥' : '♡') +
+          '</button>' +
+        '</div>' +
+        '<div class="entry-meta">' + escapeHtml(p.meta) + ' · <span class="' + p.statusCls + '" style="font-weight:600">' + escapeHtml(p.status) + '</span></div>' +
+        '<div class="entry-note">' + escapeHtml(p.note) + '</div>' +
+        '<div class="entry-extra">' +
+          '<div class="entry-cost"><strong>비용</strong><span>' + escapeHtml(p.cost) + '</span></div>' +
+          '<div class="entry-pro"><strong>좋은 점</strong><span>' + escapeHtml(p.pro) + '</span></div>' +
+          '<div class="entry-con"><strong>아쉬운 점</strong><span>' + escapeHtml(p.con) + '</span></div>' +
+        '</div>' +
+        mapActionsHtml(p.id) +
+      '</article>';
+    }).join('');
+    box.querySelectorAll('[data-fav]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var key = 'fav_' + btn.dataset.fav;
+        var next = lsGet(key, '0') === '1' ? '0' : '1';
+        lsSet(key, next);
+        renderPlaces();
+      });
+    });
+    countFavs();
+  }
+  document.querySelectorAll('#place-filters .flt').forEach(function(c) {
+    c.addEventListener('click', function() {
+      activeFilter = c.dataset.filter;
+      document.querySelectorAll('#place-filters .flt').forEach(function(x) {
+        x.setAttribute('aria-pressed', x.dataset.filter === activeFilter ? 'true' : 'false');
+      });
+      renderPlaces();
+    });
+  });
+
+  function getCustomKeys() {
+    var keys = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('custom_') === 0) keys.push(k);
+      }
+    } catch (e) {}
+    keys.sort();
+    return keys;
+  }
+  function renderChecklist() {
+    var total = 0, done = 0;
+    var html = '';
+    DEFAULT_CHECKS.forEach(function(g) {
+      html += '<div class="group-label">' + escapeHtml(g.group) + '</div>';
+      g.items.forEach(function(it) {
+        var checked = lsGet('chk_' + it.id, '0') === '1';
+        total++; if (checked) done++;
+        html += '<label class="chk-row ' + (checked ? 'done' : '') + '">' +
+          '<input class="chk-box" type="checkbox" data-chk="chk_' + it.id + '"' + (checked ? ' checked' : '') + '>' +
+          '<span class="chk-text">' + escapeHtml(it.text) + '</span>' +
+        '</label>';
+      });
+    });
+
+    var customKeys = getCustomKeys();
+    if (customKeys.length) {
+      html += '<div class="group-label">직접 적은 메모</div>';
+      customKeys.forEach(function(k) {
+        var label = lsGet(k, '');
+        if (!label) return;
+        var checked = lsGet('chk_' + k, '0') === '1';
+        total++; if (checked) done++;
+        html += '<div class="chk-row ' + (checked ? 'done' : '') + '">' +
+          '<input class="chk-box" type="checkbox" data-chk="chk_' + k + '"' + (checked ? ' checked' : '') + '>' +
+          '<span class="chk-text">' + escapeHtml(label) + '</span>' +
+          '<button type="button" class="chk-del" data-del="' + k + '" aria-label="삭제">×</button>' +
+        '</div>';
+      });
+    }
+
+    var box = document.getElementById('chk-container');
+    box.innerHTML = html;
+    box.querySelectorAll('[data-chk]').forEach(function(inp) {
+      inp.addEventListener('change', function() {
+        lsSet(inp.dataset.chk, inp.checked ? '1' : '0');
+        renderChecklist();
+      });
+    });
+    box.querySelectorAll('[data-del]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var k = btn.dataset.del;
+        lsDel(k);
+        lsDel('chk_' + k);
+        renderChecklist();
+      });
+    });
+
+    document.getElementById('chk-count').textContent = done + ' / ' + total;
+    document.getElementById('prog-label').textContent = done + ' / ' + total;
+  }
+
+  document.getElementById('add-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var inp = document.getElementById('add-input');
+    var text = inp.value.trim();
+    if (!text) return;
+    var k = 'custom_' + Date.now();
+    lsSet(k, text);
+    inp.value = '';
+    renderChecklist();
+  });
+
+  // Interactive Map switcher + Multi-pin SVG cluster chart
+  var selectedMapId = 'stay';
+  var activeMapFilter = 'all';
+  var svgView = 'yy';
+  var svgFilter = 'all';
+  var liveMapFrame = document.getElementById('live-map');
+  var isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+  var CAT_COLOR = {
+    'stay':      '#18242C',
+    'food':      '#A63D2F',
+    'indoor-yy': '#2C5C4A',
+    'indoor-gn': '#2F5F8F',
+    'wp':        '#1F7A8C',
+    'spot':      '#B57B1C',
+    'route':     '#6A737A'
+  };
+
+  // Verified coastline points (south -> north) along Gangwon East Sea
+  var COAST_LINE = [
+    [37.45, 129.18], [37.517, 129.126], [37.58, 129.105], [37.65, 129.065],
+    [37.705, 129.018], [37.74, 128.995], [37.792, 128.918], [37.84, 128.865],
+    [37.90, 128.820], [37.98, 128.765], [38.05, 128.705], [38.088, 128.674],
+    [38.118, 128.638], [38.139, 128.622], [38.156, 128.615], [38.19, 128.609],
+    [38.219, 128.602], [38.26, 128.582], [38.30, 128.560]
+  ];
+
+  // Bounds for each preset zoom view
+  var VIEW_BOUNDS = {
+    'yy':  { minLat: 38.075, maxLat: 38.232, minLng: 128.470, maxLng: 128.690 },
+    'gn':  { minLat: 37.485, maxLat: 37.825, minLng: 128.840, maxLng: 129.180 },
+    'all': { minLat: 37.460, maxLat: 38.270, minLng: 127.460, maxLng: 129.220 }
+  };
+
+  // Manual small label offsets to keep dense clusters super readable
+  var LABEL_OFF = {
+    'stay':            [0, -14, 'middle'],
+    'mulchi-port':     [10, 15, 'start'],
+    'mulchi-hoe':      [11, 2, 'start'],
+    'mulchi-crab':     [-11, 13, 'end'],
+    'seorak-sauna':    [-10, -8, 'end'],
+    'jeongam-beach':   [10, 4, 'start'],
+    'naksansa':        [-10, -6, 'end'],
+    'naksan-mulhoe':   [10, 8, 'start'],
+    'yangyang-jjaebok':[-10, 6, 'end'],
+    'oceanplay':       [-10, -8, 'end'],
+    'bauzium':         [-10, -9, 'end'],
+    'aliveheart':      [-10, 5, 'end'],
+    'waterpia':        [10, -6, 'start'],
+    'mountain-museum': [10, 13, 'start'],
+    'museumx':         [-10, -8, 'end'],
+    'seorak-cablecar': [0, 18, 'middle'],
+    'arte-museum':     [10, 2, 'start'],
+    'gyeongpo-aqua':   [10, 15, 'start'],
+    'chamsori':        [-10, -8, 'end'],
+    'haslla':          [-10, 4, 'end'],
+    'cheongok-cave':   [-10, 4, 'end']
+  };
+
+  function haversineKm(lat1, lng1, lat2, lng2) {
+    var R = 6371;
+    var dLat = (lat2 - lat1) * Math.PI / 180;
+    var dLng = (lng2 - lng1) * Math.PI / 180;
+    var a = Math.sin(dLat/2)*Math.sin(dLat/2) +
+            Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*
+            Math.sin(dLng/2)*Math.sin(dLng/2);
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function svgMatchesFilter(cat) {
+    if (cat === 'stay') return true;
+    if (svgFilter === 'all') return true;
+    if (svgFilter === 'food-indoor') return cat === 'food' || cat === 'indoor-yy' || cat === 'indoor-gn';
+    if (svgFilter === 'food') return cat === 'food';
+    if (svgFilter === 'indoor') return cat === 'indoor-yy' || cat === 'indoor-gn';
+    if (svgFilter === 'wp') return cat === 'wp';
+    return true;
+  }
+
+  function renderClusterSvg() {
+    var svg = document.getElementById('cluster-svg');
+    if (!svg) return;
+    var W = 640, H = 420;
+    var b = VIEW_BOUNDS[svgView];
+    var padX = 44, padY = 34;
+    var midLat = (b.minLat + b.maxLat) / 2;
+    var cosLat = Math.cos(midLat * Math.PI / 180);
+    var spanLng = (b.maxLng - b.minLng) * cosLat;
+    var spanLat = b.maxLat - b.minLat;
+    var scale = Math.min((W - padX * 2) / spanLng, (H - padY * 2) / spanLat);
+    var drawW = spanLng * scale;
+    var drawH = spanLat * scale;
+    var offX = (W - drawW) / 2;
+    var offY = (H - drawH) / 2;
+
+    function proj(lat, lng) {
+      return [
+        offX + (lng - b.minLng) * cosLat * scale,
+        offY + (b.maxLat - lat) * scale
+      ];
+    }
+
+    var landFill = isDark ? '#24292D' : '#F5F1E8';
+    var landStroke = isDark ? '#54646F' : '#8BA0A9';
+    var seaText = isDark ? '#6D818F' : '#6A8390';
+    var labelCol = isDark ? '#ECE6D8' : '#18242C';
+    var haloCol = isDark ? '#24292D' : '#F5F1E8';
+
+    // Land polygon (west side of coastline)
+    var pts = [];
+    pts.push([-40, H + 40]);
+    pts.push([-40, -40]);
+    var topCoast = proj(COAST_LINE[COAST_LINE.length - 1][0], COAST_LINE[COAST_LINE.length - 1][1]);
+    pts.push([topCoast[0], -40]);
+    for (var i = COAST_LINE.length - 1; i >= 0; i--) {
+      pts.push(proj(COAST_LINE[i][0], COAST_LINE[i][1]));
+    }
+    var botCoast = proj(COAST_LINE[0][0], COAST_LINE[0][1]);
+    pts.push([botCoast[0], H + 40]);
+
+    var polyStr = pts.map(function(p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
+    var coastStr = COAST_LINE.map(function(c) {
+      var p = proj(c[0], c[1]);
+      return p[0].toFixed(1) + ',' + p[1].toFixed(1);
+    }).join(' ');
+
+    var out = '';
+    out += '<polygon points="' + polyStr + '" fill="' + landFill + '"/>';
+    out += '<polyline points="' + coastStr + '" fill="none" stroke="' + landStroke + '" stroke-width="1.8"/>';
+    out += '<text x="' + (W - 22) + '" y="46" text-anchor="end" fill="' + seaText + '" font-family="Hahmlet,Georgia,serif" font-size="14" letter-spacing="3">동 해</text>';
+    out += '<text x="' + (W - 22) + '" y="' + (H - 16) + '" text-anchor="end" fill="' + seaText + '" font-family="Pretendard,sans-serif" font-size="11">N ↑</text>';
+
+    // Subtle cluster ellipses showing grouped courses
+    function drawLoop(ids, color, label) {
+      var coords = ids.map(function(id) { return proj(LOCATIONS[id].lat, LOCATIONS[id].lng); });
+      var cx = 0, cy = 0;
+      coords.forEach(function(p) { cx += p[0]; cy += p[1]; });
+      cx /= coords.length; cy /= coords.length;
+      var rx = 18, ry = 18;
+      coords.forEach(function(p) {
+        rx = Math.max(rx, Math.abs(p[0] - cx) + 18);
+        ry = Math.max(ry, Math.abs(p[1] - cy) + 18);
+      });
+      out += '<ellipse cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" rx="' + rx.toFixed(1) + '" ry="' + ry.toFixed(1) + '" fill="' + color + '" fill-opacity="0.07" stroke="' + color + '" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="4 3"/>';
+      if (label) {
+        out += '<text x="' + cx.toFixed(1) + '" y="' + (cy - ry - 6).toFixed(1) + '" text-anchor="middle" fill="' + color + '" font-family="Pretendard,sans-serif" font-size="11" font-weight="700">' + escapeHtml(label) + '</text>';
+      }
+    }
+    if (svgView === 'yy') {
+      drawLoop(['stay','mulchi-port','mulchi-hoe','mulchi-crab','seorak-sauna'], '#A63D2F', '① 물치항 권역');
+      drawLoop(['naksansa','naksan-mulhoe','yangyang-jjaebok','jeongam-beach'], '#B57B1C', '② 낙산·정암');
+      drawLoop(['aliveheart','bauzium','waterpia','mountain-museum'], '#2C5C4A', '③ 속초 실내·온천');
+    } else if (svgView === 'gn') {
+      drawLoop(['arte-museum','gyeongpo-aqua','chamsori'], '#2F5F8F', '④ 경포 3곳 (도보권)');
+    }
+
+    // Highway line hint on 'all' view
+    if (svgView === 'all') {
+      var hw = [
+        proj(37.832747, 127.542141),
+        proj(37.864334, 127.691293),
+        proj(37.916229, 128.287769),
+        proj(38.158468, 128.607781)
+      ].map(function(p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
+      out += '<polyline points="' + hw + '" fill="none" stroke="' + (isDark ? '#4F5A62' : '#B5AFA2') + '" stroke-width="1.3" stroke-dasharray="4 4"/>';
+    }
+
+    // Draw pins
+    var visibleKeys = Object.keys(LOCATIONS).filter(function(k) {
+      var l = LOCATIONS[k];
+      if (!svgMatchesFilter(l.cat)) return false;
+      return l.lat >= b.minLat - 0.01 && l.lat <= b.maxLat + 0.01 && l.lng >= b.minLng - 0.01 && l.lng <= b.maxLng + 0.01;
+    });
+
+    // Draw selected last so it's on top
+    visibleKeys.sort(function(a, bKey) {
+      if (a === selectedMapId) return 1;
+      if (bKey === selectedMapId) return -1;
+      if (a === 'stay') return 1;
+      if (bKey === 'stay') return -1;
+      return 0;
+    });
+
+    visibleKeys.forEach(function(k) {
+      var l = LOCATIONS[k];
+      var p = proj(l.lat, l.lng);
+      var col = CAT_COLOR[l.cat] || '#18242C';
+      if (k === 'stay' && isDark) col = '#ECE6D8';
+      var isSel = k === selectedMapId;
+      var r = (k === 'stay') ? 8 : (isSel ? 8.5 : 5.8);
+
+      out += '<g class="svg-pin" data-spin="' + k + '" style="cursor:pointer">';
+      if (isSel) {
+        out += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="14" fill="' + col + '" fill-opacity="0.22"/>';
+      }
+      out += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + r + '" fill="' + col + '" stroke="' + haloCol + '" stroke-width="2"/>';
+      if (k === 'stay') {
+        out += '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] + 3.5).toFixed(1) + '" text-anchor="middle" fill="' + haloCol + '" font-size="9" font-weight="700">★</text>';
+      }
+
+      // Show short readable label
+      var shortName = l.name
+        .replace('다이아메르 양양 바이 스테이네오', '숙소(다이아메르)')
+        .replace('인제 내린천휴게소 (양양방향)', '내린천휴게소')
+        .replace('춘천 삼악산 호수케이블카', '삼악산케이블카')
+        .replace('인제 원대리 자작나무숲', '자작나무숲')
+        .replace('제이드가든 수목원', '제이드가든')
+        .replace('쏠비치 양양 오션플레이', '쏠비치 오션플레이')
+        .replace('한화리조트 설악워터피아', '설악워터피아')
+        .replace('비발디파크 오션월드', '오션월드')
+        .replace('바우지움조각미술관', '바우지움')
+        .replace('참소리축음기 & 에디슨박물관', '참소리박물관')
+        .replace('아르떼뮤지엄 강릉', '아르떼뮤지엄')
+        .replace('천곡황금박쥐동굴', '천곡동굴')
+        .replace('설악산 케이블카', '설악케이블카');
+
+      var off = LABEL_OFF[k] || [9, 4, 'start'];
+      // Avoid crowding on 'all' view for ultra-dense mulchi cluster
+      var showLabel = true;
+      if (svgView === 'all' && (k === 'mulchi-port' || k === 'mulchi-hoe' || k === 'mulchi-crab' || k === 'seorak-sauna' || k === 'gyeongpo-aqua' || k === 'chamsori')) {
+        showLabel = isSel;
+      }
+      if (showLabel) {
+        out += '<text x="' + (p[0] + off[0]).toFixed(1) + '" y="' + (p[1] + off[1]).toFixed(1) + '" text-anchor="' + off[2] + '" ' +
+          'fill="' + (isSel ? '#A63D2F' : labelCol) + '" stroke="' + haloCol + '" stroke-width="3.2" paint-order="stroke" ' +
+          'font-family="Pretendard,sans-serif" font-size="' + (isSel || k === 'stay' ? '12' : '10.5') + '" font-weight="' + (isSel || k === 'stay' ? '700' : '600') + '">' +
+          escapeHtml(shortName) + '</text>';
+      }
+      out += '</g>';
+    });
+
+    svg.innerHTML = out;
+    svg.querySelectorAll('[data-spin]').forEach(function(el) {
+      el.addEventListener('click', function() {
+        selectMapPin(el.dataset.spin, false);
+      });
+    });
+  }
+
+  function selectMapPin(id, jumpTab) {
+    var loc = LOCATIONS[id];
+    if (!loc) return;
+    selectedMapId = id;
+    var nextSrc = 'https://maps.google.com/maps?q=' + loc.lat.toFixed(6) + ',' + loc.lng.toFixed(6) + '&z=' + loc.zoom + '&hl=ko&output=embed';
+    if (liveMapFrame.getAttribute('src') !== nextSrc) {
+      liveMapFrame.setAttribute('src', nextSrc);
+    }
+    var stayLoc = LOCATIONS['stay'];
+    var distEl = document.getElementById('map-cur-dist');
+    if (id === 'stay') {
+      distEl.textContent = '기준 위치';
+    } else {
+      var km = haversineKm(stayLoc.lat, stayLoc.lng, loc.lat, loc.lng);
+      distEl.textContent = '숙소 직선 ' + km.toFixed(1) + 'km';
+    }
+    document.getElementById('map-cur-name').textContent = loc.name;
+    document.getElementById('map-cur-addr').textContent = loc.addr;
+    document.getElementById('map-cur-link').setAttribute('href', loc.url);
+
+    // Auto-switch cluster view if tapped from another tab
+    if (jumpTab) {
+      if (loc.cat === 'indoor-gn') svgView = 'gn';
+      else if (loc.cat === 'route' || id === 'oceanworld') svgView = 'all';
+      else svgView = 'yy';
+      document.querySelectorAll('[data-view]').forEach(function(b) {
+        b.setAttribute('aria-pressed', b.dataset.view === svgView ? 'true' : 'false');
+      });
+    }
+    renderClusterSvg();
+    renderMapList();
+    if (jumpTab) {
+      setTab('map');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+  function renderMapList() {
+    var stayLoc = LOCATIONS['stay'];
+    var keys = Object.keys(LOCATIONS).filter(function(k) {
+      return activeMapFilter === 'all' || LOCATIONS[k].cat === activeMapFilter;
+    });
+    var box = document.getElementById('map-list');
+    box.innerHTML = keys.map(function(k) {
+      var l = LOCATIONS[k];
+      var pressed = k === selectedMapId;
+      var distTxt = k === 'stay' ? '기준' : haversineKm(stayLoc.lat, stayLoc.lng, l.lat, l.lng).toFixed(1) + 'km';
+      return '<button type="button" class="map-item" data-pin="' + k + '" aria-pressed="' + (pressed ? 'true' : 'false') + '">' +
+        '<div>' +
+          '<div class="map-item-name">' + escapeHtml(l.name) + '</div>' +
+          '<div class="map-item-sub">' + escapeHtml(l.addr) + '</div>' +
+        '</div>' +
+        '<span class="map-item-cat">' + escapeHtml(l.catLabel) + ' · ' + distTxt + '</span>' +
+      '</button>';
+    }).join('');
+    box.querySelectorAll('[data-pin]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        selectMapPin(btn.dataset.pin, false);
+        document.getElementById('cluster-svg').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+  }
+  document.querySelectorAll('[data-view]').forEach(function(b) {
+    b.addEventListener('click', function() {
+      svgView = b.dataset.view;
+      document.querySelectorAll('[data-view]').forEach(function(x) {
+        x.setAttribute('aria-pressed', x.dataset.view === svgView ? 'true' : 'false');
+      });
+      renderClusterSvg();
+    });
+  });
+  document.querySelectorAll('#svg-filters .flt').forEach(function(b) {
+    b.addEventListener('click', function() {
+      svgFilter = b.dataset.sfilter;
+      document.querySelectorAll('#svg-filters .flt').forEach(function(x) {
+        x.setAttribute('aria-pressed', x.dataset.sfilter === svgFilter ? 'true' : 'false');
+      });
+      renderClusterSvg();
+    });
+  });
+  document.querySelectorAll('#map-filters .flt').forEach(function(c) {
+    c.addEventListener('click', function() {
+      activeMapFilter = c.dataset.mfilter;
+      document.querySelectorAll('#map-filters .flt').forEach(function(x) {
+        x.setAttribute('aria-pressed', x.dataset.mfilter === activeMapFilter ? 'true' : 'false');
+      });
+      renderMapList();
+    });
+  });
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest ? e.target.closest('[data-map]') : null;
+    if (btn) selectMapPin(btn.dataset.map, true);
+  });
+
+  renderRoutes();
+  renderWaterparks();
+  renderPlaces();
+  renderClusterSvg();
+  renderMapList();
+  renderChecklist();
+
+  // PWA: service worker for offline use + optional in-page install prompt
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+      navigator.serviceWorker.register('./sw.js').catch(function() {});
+    });
+  }
+
+  var deferredInstall = null;
+  var installBar = document.getElementById('install-bar');
+  var installBtn = document.getElementById('install-btn');
+  var installDismiss = document.getElementById('install-dismiss');
+  function hideInstallBar() {
+    if (installBar) installBar.hidden = true;
+    document.body.classList.remove('has-install');
+  }
+  window.addEventListener('beforeinstallprompt', function(e) {
+    e.preventDefault();
+    deferredInstall = e;
+    if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return;
+    if (installBar) {
+      installBar.hidden = false;
+      document.body.classList.add('has-install');
+    }
+  });
+  if (installBtn) installBtn.addEventListener('click', function() {
+    if (!deferredInstall) { hideInstallBar(); return; }
+    deferredInstall.prompt();
+    deferredInstall.userChoice.then(function() {
+      deferredInstall = null;
+      hideInstallBar();
+    });
+  });
+  if (installDismiss) installDismiss.addEventListener('click', hideInstallBar);
+  window.addEventListener('appinstalled', function() {
+    deferredInstall = null;
+    hideInstallBar();
+  });
+})();
+</script>
+</body>
+</html>
